@@ -116,3 +116,24 @@ def responsibility_matrix_prompt(product_name):
 
 
 
+############################################################################################################
+# Code Generation prompts
+############################################################################################################
+
+def review_prompt(existing_code: str) -> str:
+    # TODO: Implement this function
+    raise NotImplementedError(f"<write your own prompt>")
+
+
+def modify_code_prompt(user_prompt: str, existing_code: str) -> str:
+    # TODO: Implement this function
+    raise NotImplementedError(f"<write your own prompt>")
+
+
+def debug_prompt(debug_error_string: str, existing_code: str) -> str:
+    # TODO: Implement this function
+    raise NotImplementedError(f"<write your own prompt>")
+
+
+
+
