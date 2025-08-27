@@ -1,0 +1,36 @@
+[project]
+name = "cs5740-module2"
+version = "0.1.0"
+description = "CS5740 Module 2 Python Dependencies"
+readme = "README.md"
+requires-python = ">=3.12"
+
+dependencies = [
+  "streamlit",
+  "openai",
+  "pandas",
+  "tabulate",
+  "python-dotenv",
+  "streamlit-ace",      
+  "PyPDF2",
+  "pdf2image",
+  "pillow",
+  "scikit-learn",
+  "tiktoken",
+  "numpy",
+  "pyaudio",
+  "gtts",
+  "pygame",
+  "httpx",
+  "matplotlib",
+  "pyarrow",
+  "jupyter"
+]
+
+[tool.uv]
+# Tip: keep prod images lean (student Dockerfile uses: uv sync --no-dev --frozen)
+
+# Optional: dev tools for local work (excluded by --no-dev in base image)
+dev-dependencies = [
+  "pytest",
+]

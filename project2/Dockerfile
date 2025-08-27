@@ -1,20 +1,14 @@
-FROM python:3.12-slim
+FROM container.cs.vt.edu/steve72/cs5740-base:latest
 
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y \
-    bash \
-    build-essential \
-    vim \
-    nano \
-    curl \
-    software-properties-common \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
+# Copy dependency manifests first
+COPY pyproject.toml uv.lock* ./
+RUN --mount=type=cache,target=/root/.cache/uv \
+    if [ -f uv.lock ]; then uv sync --frozen --no-dev; else uv sync --no-dev; fi
 
+# Copy project code last
 COPY . .
-
-RUN pip3 install -r requirements.txt
 
 # Set the default command to run bash
 CMD ["bash"]
