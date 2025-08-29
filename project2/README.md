@@ -72,7 +72,7 @@ Expected output:
 ### Part 1: Unsupervised Learning (`unsupervised.py`)
 - **Goal**: Cluster similar code files without predefined categories
 - **AI Tool Usage**: Chat with AITools-Chat, label conversations "Project 2 - ML - Unsupervised"  
-- **Deliverables**:
+- **Requirements**:
   - Working clustering algorithm
   - 10 sample code snippets (100 chars, no newlines) per cluster
   - Paragraph explaining cluster quality and formation
@@ -81,7 +81,7 @@ Expected output:
 - **Goal**: Predict programming language from code content
 - **AI Tool Usage**: Chat with AITools-Chat, label conversations "Project 2 - ML - Supervised"
 - **Constraint**: Perform exactly 3 training rounds (no more - too time consuming)
-- **Deliverables**:
+- **Requirements**:
   - Training algorithm with increasing dataset sizes
   - `supervised.png` plot showing training time, prediction accuracy vs. file count
 
