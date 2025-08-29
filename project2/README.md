@@ -16,12 +16,12 @@ The dataset contains 25,000 code files (5 parquet files × 5,000 files each) wit
 
 **Before anything else, fork the repository** from the VT Git server:
 
-1. Go to https://git.cs.vt.edu/steve72/cs5740-module2
+1. Go to https://git.cs.vt.edu/steve72/cs5740-project2
 2. Click the "Fork" button to create your own copy
 3. Clone YOUR forked repository (not the original):
    ```bash
-   git clone https://git.cs.vt.edu/YOUR_USERNAME/cs5740-module2.git
-   cd cs5740-module2
+   git clone https://git.cs.vt.edu/YOUR_USERNAME/cs5740-project2.git
+   cd cs5740-project2
    ```
 
 ### 2. Build and run the Docker container
@@ -54,7 +54,7 @@ uv sync
 
 ### 3. Test the setup
 ```bash
-python tfidf_example.py
+uv run python tfidf_example.py
 ```
 
 Expected output:
@@ -97,6 +97,10 @@ Expected output:
    ```
 
 2. **Submit the image name** `container.cs.vt.edu/STUDENTNAME/cs5740-project2` in Canvas
+
+3. **Push your code** to the VT Git server (`git.cs.vt.edu`) and ensure your repository is up‑to‑date.
+
+4. **Invite reviewers**: add `quanzhif@vt.edu` and `mughees@vt.edu` as developers/collaborators on your repository so they can access and review your work.
 
 Replace `STUDENTNAME` with your VT email username (part before @).
 
