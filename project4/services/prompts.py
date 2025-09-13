@@ -104,19 +104,20 @@ def requirements_prompt(product_name, requirement_type):
 
 
 def business_problem_prompt(product_name):
-    raise NotImplementedError("Students must complete this as part of the assignment.")
+    # TODO: Implement this function
+    raise NotImplementedError(f"<derive prompt for {product_name} from textbook>")
 
 def vision_statement_prompt(product_name):
-    raise NotImplementedError("Students must complete this as part of the assignment.")
-
+    # TODO: Implement this function
+    raise NotImplementedError(f"<derive prompt for {product_name} from textbook>")
 
 def ecosystem_map_prompt(product_name):
-    raise NotImplementedError("Students must complete this as part of the assignment.")
-
+    # TODO: Implement this function
+    raise NotImplementedError(f"<derive prompt for {product_name} from textbook>")
 
 def responsibility_matrix_prompt(product_name):
-    raise NotImplementedError("Students must complete this as part of the assignment.")
-
+    # TODO: Implement this function
+    raise NotImplementedError(f"<derive prompt for {product_name} from textbook>")
 
 ############################################################################################################
 # Studio Planning prompts
