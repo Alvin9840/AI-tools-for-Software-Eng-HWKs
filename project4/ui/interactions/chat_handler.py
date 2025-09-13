@@ -5,11 +5,11 @@ from streamlit.delta_generator import DeltaGenerator
 
 import services.llm
 
-async def run_conversation(messages: List[Dict[str, str]], message_placeholder: Union[DeltaGenerator, None] = None) \
+async def run_conversation(messages: List[Dict[str, str]], message_placeholder: Union[DeltaGenerator, None] = None, max_tokens: int = 1600) \
         -> Tuple[List[Dict[str, str]], str]:
     full_response = ""
 
-    chunks = services.llm.converse(messages)
+    chunks = services.llm.converse(messages, max_tokens=max_tokens)
     chunk = await anext(chunks, "END OF CHAT")
     while chunk != "END OF CHAT":
         print(f"Received chunk from LLM service: {chunk}")
@@ -53,5 +53,3 @@ async def chat(messages, prompt):
 
         st.session_state.messages = messages
     return messages
-
-
