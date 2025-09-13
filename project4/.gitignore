@@ -132,8 +132,6 @@ dmypy.json
 # Streamlit
 .streamlit/
 
-# CRITICAL SECURITY: Never commit prompts.py - contains proprietary prompts
-services/prompts.py
 
 # Data files (may contain generated documents)
 data/requirements/*.txt
