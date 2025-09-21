@@ -5,11 +5,23 @@ from streamlit.delta_generator import DeltaGenerator
 
 import services.llm
 
-async def run_conversation(messages: List[Dict[str, str]], message_placeholder: Union[DeltaGenerator, None] = None) \
+
+async def run_conversation(messages: List[Dict[str, str]], message_placeholder: Union[DeltaGenerator, None] = None, max_tokens: int = 1600) \
         -> Tuple[List[Dict[str, str]], str]:
+    """
+    Runs a conversation with the LLM service and handles streaming the response.
+
+    Args:
+        messages: List of message dictionaries with 'role' and 'content' keys
+        message_placeholder: Optional Streamlit placeholder for displaying streaming response
+        max_tokens: Maximum number of tokens to generate (default 1600)
+
+    Returns:
+        Tuple containing updated messages list and the full response string
+    """
     full_response = ""
 
-    chunks = services.llm.converse(messages)
+    chunks = services.llm.converse(messages, max_tokens=max_tokens)
     chunk = await anext(chunks, "END OF CHAT")
     while chunk != "END OF CHAT":
         print(f"Received chunk from LLM service: {chunk}")
@@ -30,9 +42,21 @@ async def run_conversation(messages: List[Dict[str, str]], message_placeholder: 
     return messages, full_response
 
 
-# Chat with the LLM, and update the messages list with the response.
-# Handles the chat UI and partial responses along the way.
 async def chat(messages, prompt):
+    """
+    Handles the chat UI flow, including displaying user messages,
+    processing LLM responses, and updating the chat history.
+
+    Args:
+        messages: List of message dictionaries with conversation history
+        prompt: The user's input prompt
+
+    Returns:
+        Updated messages list with the new conversation
+    """
+    # Add the user's message to the conversation history
+    messages.append({"role": "user", "content": prompt})
+
     with st.chat_message("user"):
         st.markdown(prompt)
 
@@ -53,5 +77,3 @@ async def chat(messages, prompt):
 
         st.session_state.messages = messages
     return messages
-
-

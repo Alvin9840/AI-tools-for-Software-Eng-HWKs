@@ -1,9 +1,6 @@
 import streamlit as st
 
-import helpers.sidebar
-from args_parser import parse_args
-
-parse_args()
+from ui.components import sidebar
 
 st.set_page_config(
     page_title="Ducky",
@@ -12,7 +9,7 @@ st.set_page_config(
 )
 
 
-helpers.sidebar.show()
+sidebar.show()
 
 st.toast("Welcome to Ducky!", icon="🐥")
 
