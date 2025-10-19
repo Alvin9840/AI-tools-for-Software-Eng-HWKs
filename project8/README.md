@@ -166,7 +166,3 @@ LLMs just move that definition into natural language.
 ✅ `tests/test_errors_and_auth.py` – all TODOs complete
 ✅ `tests/test_judge_prompt.py` – your own evaluator instructions (uses `services.llm` optional)
 ✅ Reflection paragraph submitted
-
----
-
-Would you like me to add a short **“Instructor Notes”** section at the end (for graders / TAs — what to look for, common pitfalls, and points breakdown)?
