@@ -1,0 +1,16 @@
+[
+  {
+    "input": "Summarize the bug report in 3 bullet points.",
+    "meta": {
+      "A": "• App crashes on login\n• After password reset\n• Only on Android",
+      "B": "App crashes. Might be Android? Not sure about steps."
+    }
+  },
+  {
+    "input": "Produce a one-sentence TL;DR.",
+    "meta": {
+      "A": "Users cannot complete checkout due to 502 errors.",
+      "B": "Add a new feature flag to improve recommendations."
+    }
+  }
+]

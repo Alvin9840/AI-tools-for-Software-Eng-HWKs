@@ -16,7 +16,7 @@ This guide explains how to configure Ducky to use the free aitools-llm-proxy ser
 
 3. **Start Ducky**:
    ```bash
-   uv run streamlit run 🏠_Home.py
+   uv run streamlit run Home.py
    ```
 
 That's it! Ducky will now use the free `openai--gpt-oss-120b` model through aitools-llm-proxy.
