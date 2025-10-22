@@ -16,4 +16,4 @@ COPY . .
 EXPOSE 8501
 
 # Default command to start Streamlit using uv run to use the virtual environment
-CMD ["uv", "run", "streamlit", "run", "🏠_Home.py", "--server.port=8501", "--server.address=0.0.0.0"]
+CMD ["uv", "run", "streamlit", "run", "Home.py", "--server.port=8501", "--server.address=0.0.0.0"]
