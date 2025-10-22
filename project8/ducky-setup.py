@@ -155,9 +155,9 @@ OPENAI_API_MODEL=openai--gpt-oss-120b
 EMBEDDING_MODE=local
 LOCAL_EMBEDDING_MODEL=all-mpnet-base-v2
 
-PROMPT_TASK=Summarize the text in exactly three bullet points.
-PROMPT_RUBRIC=Bullets must be concise, factual, and cover the core issues without speculation.
-PROMPT_CONSTRAINTS=Exactly 3 bullet points; each starts with a bullet; no extra lines or prose.
+PROMPT_TASK="Summarize the text in exactly three bullet points."
+PROMPT_RUBRIC="Bullets must be concise, factual, and cover the core issues without speculation."
+PROMPT_CONSTRAINTS="Exactly 3 bullet points; each starts with a bullet; no extra lines or prose."
 JUDGE_USE_LLM=0
 """
 
