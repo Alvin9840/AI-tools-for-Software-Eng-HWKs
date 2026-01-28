@@ -48,7 +48,7 @@ The dataset contains 25,000 code files (5 parquet files × 5,000 files each) wit
 - [ ] **Complete unsupervised.py**
   - Implement clustering algorithm on the dataset
   - Generate clusters from the GitHub code files
-  - Include 10 sample code snippets per cluster (≤ 100 characters each, no newlines)
+  - Include 5 sample code snippets per cluster (≤ 100 characters each, no newlines)
   - Using python, include and output a cluster theory paragraph explaining how clusters are formed/defined
 
 ## Part 2: Supervised Learning
@@ -81,28 +81,14 @@ The dataset contains 25,000 code files (5 parquet files × 5,000 files each) wit
 - [ ] **Invite Collaborators**
 
   - Go to you repository settings on `git.cs.vt.edu`
-  - Add `quanzhif@vt.edu` as developer/collaborator
-  - Add `mughees@vt.edu` as developer/collaborator
-
-- [ ] **Prepare Docker Image**
-
-  - Rebuild image: `docker build -t cs5740-project2 .`
-  - Tag with registry: `docker tag cs5740-project2 container.cs.vt.edu/<studentname>/cs5740-project2`
-  - Replace `<studentname>` with your actual student name (email prefix)
-
-- [ ] **Push Docker Image**
-
-  - Push to registry: `docker push container.cs.vt.edu/<studentname>/cs5740-project2`
-  - Wait for push to complete successfully
-
-- [ ] **Submit to Canvas**
-  - Submit image name: `container.cs.vt.edu/<studentname>/cs5740-project2`
-  - **CRITICAL**: Submit before grace period ends or assignment won't be graded
+  - Add `kbhateja@vt.edu` as developer/collaborator
+  - Add `nawarwali@vt.edu` as developer/collaborator
+  - Add `yuhangzheng@vt.edu` as developer/collaborator
 
 ## Final Verification
 
 - [ ] **Test Your Submission**
-  - Pull your own image: `docker pull container.cs.vt.edu/<studentname>/cs5740-project2`
+  - Rebuild image: `docker build -t cs5740-project2 .`
   - Run container: `docker run -it container.cs.vt.edu/<studentname>/cs5740-project2`
   - Verify: `uv run python unsupervised.py` works
   - Verify: `uv run python supervised.py` works
@@ -111,9 +97,7 @@ The dataset contains 25,000 code files (5 parquet files × 5,000 files each) wit
 ## Key Reminders
 
 - **Use exactly 3 rounds** for supervised learning (not more - takes too long)
-- **Label conversations correctly** in AITools-Chat service
-- **Don't forget Canvas submission** - this is how grading happens
-- **Docker image must work** - instructors will pull and run your container
+- **Docker image must work** - instructors will build your container from GitLab
 - **Add collaborators** to repository or they can't review your work
 
 ## Grading Commands
@@ -121,7 +105,7 @@ The dataset contains 25,000 code files (5 parquet files × 5,000 files each) wit
 The instructors will run these commands to grade your work:
 
 ```bash
-docker pull container.cs.vt.edu/<studentname>/cs5740-project2
+docker build -t cs5740-project2 .
 docker run -it container.cs.vt.edu/<studentname>/cs5740-project2
 uv run python unsupervised.py
 uv run python supervised.py
