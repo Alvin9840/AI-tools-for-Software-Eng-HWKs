@@ -89,7 +89,7 @@ The dataset contains 25,000 code files (5 parquet files × 5,000 files each) wit
 
 - [ ] **Test Your Submission**
   - Rebuild image: `docker build -t cs5740-project2 .`
-  - Run container: `docker run -it container.cs.vt.edu/<studentname>/cs5740-project2`
+  - Run container: `docker run -it -v .:/app cs5740-project2`
   - Verify: `uv run python unsupervised.py` works
   - Verify: `uv run python supervised.py` works
   - Verify: `supervised.png` file exists and is viewable
@@ -106,7 +106,7 @@ The instructors will run these commands to grade your work:
 
 ```bash
 docker build -t cs5740-project2 .
-docker run -it container.cs.vt.edu/<studentname>/cs5740-project2
+docker run -it -v .:/app cs5740-project2
 uv run python unsupervised.py
 uv run python supervised.py
 # They will also copy and inspect supervised.png
