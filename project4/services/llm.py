@@ -48,6 +48,7 @@ async def converse(messages: List[Dict[str, str]], max_tokens: int = 1600) -> As
     """
     aclient = AsyncOpenAI(api_key=os.getenv('OPENAI_API_KEY'),
                           base_url=os.getenv('OPENAI_API_BASE_URL'))
+
     try:
         async for chunk in await aclient.chat.completions.create(model=openai_model,
                                                                  messages=messages,

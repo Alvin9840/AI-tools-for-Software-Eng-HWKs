@@ -83,8 +83,6 @@ def main():
     print("=" * 60)
     print("Ducky Setup - .env Creation".center(60))
     print("=" * 60)
-    print(f"Username: {args.username}")
-    print(f"Proxy URL: {args.proxy_url}")
     print()
     
     # Backup existing .env file
@@ -93,7 +91,7 @@ def main():
         print("\nWarning: Could not backup existing .env file. Continuing anyway...")
     
     # Write new .env file
-    if not write_env_file(token):
+    if not write_env_file():
         print("\nSetup failed. Could not write .env file.")
         return 1
     
@@ -106,7 +104,7 @@ def main():
     print()
     print("Next steps:")
     print("1. Add your API key to the .env file")
-    print("2. Run: streamlit run 🏠_Home.py")
+    print("2. Run: uv run streamlit run 🏠_Home.py")
     print("3. Enjoy free AI-powered software development assistance!")
     print()
     
