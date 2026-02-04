@@ -15,22 +15,20 @@ AI-powered software development assistant built with Streamlit. Provides interac
    uv sync
    ```
 
-2. **Configure with credentials from instructor**:
+2. **Set up a .env file containing your credentials:**:
    ```bash
-   uv run python ducky-setup.py --username YOUR_USERNAME --pin YOUR_PIN --verify
+   uv run python ducky-setup.py
    ```
+
+This configures Ducky to use the VT LLM service with the powerful `openai--gpt-oss-120b` model.
+
+Be sure to add your VT LLM API key to the .env file.
 
 ## Docker Workflow
 
 ```bash
 # Build the image
 docker build -t cs5740-project-requirements .
-
-# Tag for your container registry (replace 'studentname' with your username)
-docker tag cs5740-project-requirements container.cs.vt.edu/studentname/cs5740-project-requirements
-
-# Push to container registry
-docker push container.cs.vt.edu/studentname/cs5740-project-requirements
 ```
 
 ## Project Structure
