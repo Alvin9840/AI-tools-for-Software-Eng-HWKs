@@ -24,7 +24,7 @@ This configures Ducky to use the VT LLM service with the powerful `openai--gpt-o
 
 Be sure to add your VT LLM API key to the .env file.
 
-3. Run Ducky
+3. **Run Ducky**:
 
 ```bash
 uv run streamlit run 🏠_Home.py
