@@ -24,11 +24,13 @@ This configures Ducky to use the VT LLM service with the powerful `openai--gpt-o
 
 Be sure to add your VT LLM API key to the .env file.
 
-## Docker Workflow
+### 3. Run Ducky
 
 ```bash
-# Build the image
-docker build -t cs5740-project-requirements .
+uv run streamlit run 🏠_Home.py
+```
+
+Don't forget to connect to the VT VPN so that the chat functionality works!
 ```
 
 ## Project Structure
