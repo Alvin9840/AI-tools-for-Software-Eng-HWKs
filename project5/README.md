@@ -106,7 +106,7 @@ docker build -t cs5740-project-coding .
 docker run -p 8501:8501 -v .:/app cs5740-project-coding
 ```
 
-### Step 5: Push changes to GitLab
+### Step 3: Push changes to GitLab
 ```
 git add <any files that you edited>
 git commit -m "Commit message"
