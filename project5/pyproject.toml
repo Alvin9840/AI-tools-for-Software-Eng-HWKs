@@ -32,6 +32,3 @@ include = [
     "data/*",
     "static/*",
 ]
-
-[tool.uv]
-dev-dependencies = []

@@ -4,32 +4,33 @@
 The goal of this project is to use AI tools like Cline to explore how LLMs can be used both to code applications and within applications. You will be implementing a "Coding" page for "Ducky", the coding assistant, focusing on AI-powered code development features.
 
 ## Deliverables
-1. A published Docker image following the format: `container.cs.vt.edu/studentname/cs5740-project-coding`
-2. **REQUIRED**: Invite `quanzhif@vt.edu` and `mughees@vt.edu` as developers/collaborators on your repository
-3. **SUBMIT**: Your container image name to Canvas before the grace period ends
+1. **REQUIRED**: Invite `kbhateja@vt.edu`, `nawarwali@vt.edu`, and `yuhangzheng@vt.edu` as developers/collaborators on your repository
+2. **SUBMIT**: Your updated code files to GitLab
 
 ## Getting Started
 
 ### Step 1: Fork and Clone
-Fork the provided starting repository and clone it to your computer. **YOU MUST** invite `quanzhif@vt.edu` and `mughees@vt.edu` as Developer roles to your GitLab repository.
+Fork the provided starting repository and clone it to your computer. **YOU MUST** invite `kbhateja@vt.edu`, `nawarwali@vt.edu`, and `yuhangzheng@vt.edu` as Developer roles to your GitLab repository.
 
 ### Step 2: Development Environment
-Load the project in VS Code or PyCharm. We recommend using Cline as your AI assistant for this project. Your IDE acts as a file editor while Python execution happens in the Docker container.
-Follow the instructions in `SETUP.md` to set up your environment (.env) before you attempt to run the application locally.
+Load the project in VS Code. We recommend using Cline as your AI assistant for this project. Your IDE acts as a file editor while Python execution happens in the Docker container.
 
-### Step 3: Docker Setup
+### Step 3: Application Setup
+Copy your `.env` file from your cs5740-project-requirements repository.  DO NOT copy over your entire `services/prompts.py` file from cs5740-project-requirements, but you can copy over the four functions that you wrote for that project in order to have a complete application that combines both Projects 4 & 5.
+
+### Step 4: Docker Setup
 Build and run your Docker container:
 ```bash
 docker build -t cs5740-project-coding .
 docker run -p 8501:8501 -v .:/app cs5740-project-coding
 ```
 
-### Step 4: Application Access
+### Step 5: Application Access
 The Streamlit application will be available at: http://localhost:8501
 
 ## Your Assignment: Two Major Implementation Tasks
 
-### Task 1: Implement Prompt Functions (20% of grade)
+### Task 1: Implement Prompt Functions
 
 You must implement three critical prompt functions in `services/prompts.py`:
 
@@ -44,7 +45,7 @@ You must implement three critical prompt functions in `services/prompts.py`:
 - These functions enforce the same security measures and output format as the reference implementation
 - Your prompts must work with the existing LLM system and JSON response parser
 
-### Task 2: Build the Complete AI Code Assistant Interface (40% of grade)
+### Task 2: Build the Complete AI Code Assistant Interface
 
 You must implement the entire Streamlit interface in `pages/4_🤖_AI_Code_Assistant.py` with the following features:
 
@@ -95,35 +96,22 @@ A reference video will be provided showing all required features in action. Use 
 
 ## Submission Process
 
-### Step 1: Build Your Image
+### Step 1: Rebuild Your Image
 ```bash
 docker build -t cs5740-project-coding .
 ```
 
-### Step 2: Tag for Registry
+### Step 2: Verify Your Submission
 ```bash
-docker tag cs5740-project-coding container.cs.vt.edu/studentname/cs5740-project-coding
-```
-*Replace `studentname` with your actual student name*
-
-### Step 3: Push to Registry
-```bash
-docker push container.cs.vt.edu/studentname/cs5740-project-coding
+docker run -p 8501:8501 -v .:/app cs5740-project-coding
 ```
 
-### Step 4: Verify Your Submission
-```bash
-docker pull container.cs.vt.edu/studentname/cs5740-project-coding
-docker run -p 8501:8501 -v .:/app container.cs.vt.edu/studentname/cs5740-project-coding
+### Step 5: Push changes to GitLab
 ```
-
-### Step 5: Submit to Canvas
-**CRITICAL**: Submit your image name `container.cs.vt.edu/studentname/cs5740-project-coding` to Canvas before the deadline.
-
-## Grading Criteria
-- **60% - AI Code Assistant Features**: All four required features working properly
-- **30% - Application Functionality**: Docker container runs and application loads
-- **10% - Submission Format**: Correct image naming and Canvas submission
+git add <any files that you edited>
+git commit -m "Commit message"
+git push
+```
 
 ## Important Notes
 - You can add Python modules to `pyproject.toml` as needed
