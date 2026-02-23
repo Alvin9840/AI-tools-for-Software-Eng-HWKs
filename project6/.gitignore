@@ -110,3 +110,14 @@ frontend/cypress/snapshots/linux/1x
 # VSCode
 ########################################################################
 .vscode/
+
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.env.*
