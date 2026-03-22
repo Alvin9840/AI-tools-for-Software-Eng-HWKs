@@ -127,8 +127,8 @@ streamlit run pages/5_Testing.py
 
 Then open:
 
-* **Tab 1:** “API Tests (RESPX)” → Run pytest
-* **Tab 2:** “Prompt A/B (Judge)” → Compare matching vs non-matching datasets
+* **Tab 1:** "API Tests (RESPX)" → Run `pytest`
+* **Tab 2:** "Prompt A/B (Judge)" → Compare matching vs non-matching datasets
 
 ---
 
@@ -153,7 +153,7 @@ Add a short paragraph in `REFLECTION.md` at the top level of your repo answering
 | *Skill*     | Writing assertions           | Writing evaluative criteria  |
 
 The deeper takeaway: **testing and evaluation are the same mental process** —
-deciding what “correct” means, then checking if it holds.
+deciding what "correct" means, then checking if it holds.
 LLMs just move that definition into natural language.
 
 ---
@@ -161,8 +161,13 @@ LLMs just move that definition into natural language.
 ## 📦 Submission Checklist
 
 ✅ `tests/test_public_endpoints.py` – all TODOs + 3 extra AI-generated tests
+
 ✅ `tests/test_private_endpoints.py` – all TODOs complete
+
 ✅ `tests/test_tags_and_lookup.py` – all TODOs complete
+
 ✅ `tests/test_errors_and_auth.py` – all TODOs complete
+
 ✅ `tests/test_judge_prompt.py` – your own evaluator instructions (uses `services.llm` optional)
+
 ✅ Reflection paragraph submitted
