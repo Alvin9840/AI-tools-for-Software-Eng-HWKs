@@ -9,7 +9,7 @@ st.title("Ducky • Testing")
 
 tab1, tab2 = st.tabs(["API Tests (RESPX)", "Prompt A/B (Judge)"])
 
-# ------------------------------ Tab 1: API Tests ------------------------------
+# ------------------------------ Tab 1: API Tests -------------------------------
 with tab1:
     st.write("Runs **all** tests in the `tests/` folder. Network calls must be mocked.")
     if st.button("Run pytest"):
@@ -24,7 +24,7 @@ with tab1:
         else:
             st.success("All tests passed")
 
-# --------------------------- Tab 2: Prompt A/B (Judge) ------------------------
+# --------------------------- Tab 2: Prompt A/B (Judge) -------------------------
 with tab2:
     st.write("Loads two sample datasets and uses the student **judge prompt** to decide match / no-match / unsure.")
     match_path = "tests/data/judge_matching.json"
