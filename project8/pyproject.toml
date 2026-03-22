@@ -35,9 +35,6 @@ include = [
     "static/*",
 ]
 
-[tool.uv]
-dev-dependencies = []
-
 [tool.pytest.ini_options]
 minversion = "8.0"
 addopts = "-q"
