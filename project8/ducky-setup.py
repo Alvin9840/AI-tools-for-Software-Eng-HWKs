@@ -75,7 +75,7 @@ JUDGE_USE_LLM=0
         with open('.env', 'w') as f:
             f.write(env_content)
             
-        print_status("Generated .env file with aitools-llm-proxy configuration")
+        print_status("Generated .env file with VT LLM configuration")
         return True
         
     except Exception as e:
@@ -109,7 +109,7 @@ def main():
     print()
     print("Next steps:")
     print("1. Add your API key to the .env file")
-    print("2. Run: uv run streamlit run 🏠_Home.py")
+    print("2. Run: uv run streamlit run Home.py")
     print("3. Enjoy free AI-powered software development assistance!")
     print()
     
