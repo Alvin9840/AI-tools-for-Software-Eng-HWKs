@@ -34,7 +34,7 @@ Don't forget to connect to the VT VPN so that the chat functionality works!
 ```
 
 ## Project Structure
-```
+
 ducky/
 ├── ui/                    # User interface components
 ├── services/              # Business logic and LLM integration
@@ -43,6 +43,7 @@ ducky/
 └── static/                # Assets
 ```
 
+```
 ## Architecture
 
 - **Frontend**: Streamlit
