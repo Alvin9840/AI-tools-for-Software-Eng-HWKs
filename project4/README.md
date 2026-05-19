@@ -31,10 +31,11 @@ uv run streamlit run 🏠_Home.py
 ```
 
 Don't forget to connect to the VT VPN so that the chat functionality works!
-```
+
 
 ## Project Structure
 
+```
 ducky/
 ├── ui/                    # User interface components
 ├── services/              # Business logic and LLM integration
@@ -43,13 +44,15 @@ ducky/
 └── static/                # Assets
 ```
 
-```
+
 ## Architecture
 
+```
 - **Frontend**: Streamlit
 - **AI Integration**: OpenAI-compatible APIs via aitools-llm-proxy  
 - **Package Management**: UV
 - **Containerization**: Docker
+```
 
 ## Requirements Engineering Workflow
 
