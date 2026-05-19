@@ -4,13 +4,13 @@
 The goal of this project is to use AI tools like Cline to explore how LLMs can be used both to code applications and within applications. You will be implementing a "Coding" page for "Ducky", the coding assistant, focusing on AI-powered code development features.
 
 ## Deliverables
-1. **REQUIRED**: Invite `kbhateja@vt.edu`, `nawarwali@vt.edu`, and `yuhangzheng@vt.edu` as developers/collaborators on your repository
+1. **REQUIRED**: Invite `tansanrao@vt.edu` and `bowenxu@vt.edu` as developers/collaborators on your repository
 2. **SUBMIT**: Your updated code files to GitLab
 
 ## Getting Started
 
 ### Step 1: Fork and Clone
-Fork the provided starting repository and clone it to your computer. **YOU MUST** invite `kbhateja@vt.edu`, `nawarwali@vt.edu`, and `yuhangzheng@vt.edu` as Developer roles to your GitLab repository.
+Fork the provided starting repository and clone it to your computer. **YOU MUST** invite `tansanrao@vt.edu` and `bowenxu@vt.edu` as Developer roles to your GitLab repository.
 
 ### Step 2: Development Environment
 Load the project in VS Code. We recommend using Cline as your AI assistant for this project. Your IDE acts as a file editor while Python execution happens in the Docker container.
