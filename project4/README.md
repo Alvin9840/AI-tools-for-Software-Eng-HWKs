@@ -44,15 +44,12 @@ ducky/
 └── static/                # Assets
 ```
 
-
 ## Architecture
 
-```
 - **Frontend**: Streamlit
 - **AI Integration**: OpenAI-compatible APIs via aitools-llm-proxy  
 - **Package Management**: UV
 - **Containerization**: Docker
-```
 
 ## Requirements Engineering Workflow
 
