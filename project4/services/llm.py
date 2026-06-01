@@ -54,6 +54,8 @@ async def converse(messages: List[Dict[str, str]], max_tokens: int = 1600) -> As
                                                                  messages=messages,
                                                                  max_tokens=max_tokens,
                                                                  stream=True):
+            if not chunk.choices:
+                continue
             content = chunk.choices[0].delta.content
             if content:
                 yield content
