@@ -25,7 +25,7 @@ By the end of this assignment you will be able to:
 
 ## 🧩 Overview of Tasks
 
-Start by reviewing `SETUP.md` and generating your `.env` file.
+Start by creating your `.env` file.
 
 | Part                      | Task                                                                                                     | Deliverables                     |
 |---------------------------| -------------------------------------------------------------------------------------------------------- | -------------------------------- |
