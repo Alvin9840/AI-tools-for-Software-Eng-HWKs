@@ -81,8 +81,7 @@ The dataset contains 25,000 code files (5 parquet files × 5,000 files each) wit
 - [ ] **Invite Collaborators**
 
   - Go to you repository settings on `git.cs.vt.edu`
-  - Add `tansanrao@vt.edu` as developer/collaborator
-  - Add `bowenxu@vt.edu` as developer/collaborator
+  - Add the emails of GTAs as developer/collaborator
 
 ## Final Verification
 
