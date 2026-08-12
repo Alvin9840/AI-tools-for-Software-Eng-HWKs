@@ -10,7 +10,7 @@ The goal of this project is to use AI tools like Cline to explore how LLMs can b
 ## Getting Started
 
 ### Step 1: Fork and Clone
-Fork the provided starting repository and clone it to your computer. **YOU MUST** invite `tansanrao@vt.edu` and `bowenxu@vt.edu` as Developer roles to your GitLab repository.
+Fork the provided starting repository and clone it to your computer. **YOU MUST** invite GTAs as Developer roles to your GitLab repository.
 
 ### Step 2: Development Environment
 Load the project in VS Code. We recommend using Cline as your AI assistant for this project. Your IDE acts as a file editor while Python execution happens in the Docker container.
