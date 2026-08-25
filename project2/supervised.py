@@ -43,9 +43,9 @@ from sklearn.svm import SVC
 
 # If I have measurements in Python like a list of dictionaries such as:
 # [{'round': 0, 'train': 32.76, 'predict': 2.13, 'accuracy': 0.78},....]
-# let us plot lines on the same graph for tfidf, train, predict and accuracy using python?  Use matplotlib.
+# Let us plot lines on the same graph for train time, predict time, and accuracy using python.  Use matplotlib.
 # Add a legend.  Add axis labels.  Add a title.
-# Lets save the plot to a file "supervised.png" before showing the plot.
+# Let us save the plot to a file "supervised.png" before showing the plot.
 
 
 
