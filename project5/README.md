@@ -4,7 +4,7 @@
 The goal of this project is to use AI tools like Cline to explore how LLMs can be used both to code applications and within applications. You will be implementing a "Coding" page for "Ducky", the coding assistant, focusing on AI-powered code development features.
 
 ## Deliverables
-1. **REQUIRED**: Invite `tansanrao@vt.edu` and `bowenxu@vt.edu` as developers/collaborators on your repository
+1. **REQUIRED**: Invite GTAs as developers/collaborators on your repository
 2. **SUBMIT**: Your updated code files to GitLab
 
 ## Getting Started
