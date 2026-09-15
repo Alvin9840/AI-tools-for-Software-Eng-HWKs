@@ -91,8 +91,8 @@ This assignment is designed for you to leverage AI assistants (like Cline) to he
 - Integrating the components correctly
 - Managing application state effectively
 
-### Reference Video
-A reference video will be provided showing all required features in action. Use this to understand the expected functionality and user experience.
+### Clarification on The Expected Implementation
+A .pptx file is uploaded to the project assignment webpage on Canvas, showing all required features. Please refer to that file to understand the expected functionality and user experience.
 
 ## Submission Process
 
