@@ -12,7 +12,6 @@ from sklearn.neighbors import NearestNeighbors
 from typing import List, Tuple
 
 # Global configuration
-EMBEDDING_MODEL = "text-embedding-3-small"  # OpenAI's best embeddings as of Feb 2024
 CSV_FILE_PATH = "data/ThePragmaticProgrammer.embeddings.csv"
 
 async def ask_book(query: str, return_image: bool = False):
@@ -25,7 +24,7 @@ async def ask_book(query: str, return_image: bool = False):
         "answer": str,           # Generated response using context
         "page_number": int,      # Page where context was found
         "context": str,          # Text chunk used for answer
-        "image_data": bytes      # Optional PNG of page if return_image=True
+        "image_data": bytes      # PNG of the page whenever possible
     }
     """
 
@@ -54,7 +53,7 @@ async def ask_book(query: str, return_image: bool = False):
     # 3. Package results with page number and context
     pass
 
-    # TODO: Optional - Handle page image extraction
+    # TODO: Handle page image extraction
     # 1. Convert PDF page to image
     # 2. Return as PNG bytes
     pass
@@ -81,7 +80,9 @@ async def __chunk_prompt(pages_text: List[Tuple[int, str]], chunk_size: int = 15
     chunking-pruning-tutorial.ipynb notebook
 
     Hint: Consider using one chunk per page as a starting strategy.
-    This makes it easier to track context and display relevant pages.
+    This makes it easier to track context and display relevant pages. 
+    Namely, if a page is shorter than chunk_size, create a single chunk for that page. 
+    If the page is longer than chunk_size, split it into multiple chunks with the specified overlap.
 
     Args:
         pages_text: List of (page_number, text) tuples
