@@ -104,20 +104,72 @@ def requirements_prompt(product_name, requirement_type):
 
 
 def business_problem_prompt(product_name):
-    # TODO: Implement this function
-    raise NotImplementedError(f"<derive prompt for {product_name} from textbook>")
+    return f"""
+    Create a Business Problem Statement for {product_name} using the product description
+    provided in the system context. Follow the structure and concise narrative style of
+    the reference document 1-BusinessProblemStatement.md.
+
+    Format the response as a Markdown document with exactly these bold section headings:
+    **Situation**, **Problem**, **Implication**, **Benefit**, and **Vision**.
+
+    Explain the current situation and context, define the specific problem and affected
+    stakeholders, describe the consequences of leaving the problem unsolved, explain the
+    benefits of solving it, and conclude with a clear product vision. Base the content on
+    the product description and do not invent unrelated features or stakeholders.
+    """
 
 def vision_statement_prompt(product_name):
-    # TODO: Implement this function
-    raise NotImplementedError(f"<derive prompt for {product_name} from textbook>")
+    return f"""
+    Create a product Vision Statement for {product_name} using the product description
+    provided in the system context. Follow the structure and wording pattern of the
+    reference document 2-VisionStatement.md.
+
+    Format the response as a Markdown document using these six labeled parts in order:
+    **For**, **Who**, **{product_name}**, **That**, **Unlike**, and **{product_name}**.
+    Explain the target users, the problem they experience, the product category, the key
+    capabilities and value, the alternatives or competing approaches, and the product's
+    differentiating benefit. Keep the statement specific to the supplied product
+    description and avoid adding unsupported claims.
+    """
 
 def ecosystem_map_prompt(product_name):
-    # TODO: Implement this function
-    raise NotImplementedError(f"<derive prompt for {product_name} from textbook>")
+    return f"""
+    Create an Ecosystem Map for {product_name} using the product description provided in
+    the system context. Follow the organization and descriptive style of the reference
+    document 3-EcosystemMap.md.
+
+    Format the response as a Markdown document titled "Ecosystem Map for {product_name}"
+    with these sections:
+    1. **Central System**
+    2. **Direct Interactors**
+    3. **Indirect Interactors**
+    4. **Environmental Factors**
+
+    Identify the central product, then list relevant entities in each section. For every
+    entity, describe its role and how it interacts with or influences the product. Include
+    users, external services, organizations, compliance or regulatory concerns, and broader
+    environmental factors only when supported by the product description. Use numbered
+    entities and bullet points rather than a formal table.
+    """
 
 def responsibility_matrix_prompt(product_name):
-    # TODO: Implement this function
-    raise NotImplementedError(f"<derive prompt for {product_name} from textbook>")
+    return f"""
+    Create a Responsibility Matrix (RACI matrix) for {product_name} using the product
+    description provided in the system context. Follow the structure of the reference
+    document 4-ResponsibilityMatrix.md.
+
+    Format the response as a Markdown document containing a RACI table. The first column
+    must be **Tasks/Phases**. Add columns for the relevant stakeholders and rows for the
+    major product activities, such as feature prioritization, development, quality testing,
+    UI/UX design, compliance, outreach, feedback gathering, and data protection. Adapt the
+    activities and stakeholder roles to the supplied product rather than copying roles that
+    are not relevant.
+
+    Every table cell must contain one of A, R, C, I, or -. Ensure each task has at least
+    one Responsible party and exactly one Accountable party where practical. Add this legend
+    after the table: A = Accountable, R = Responsible, C = Consulted, I = Informed, and - =
+    not involved.
+    """
 
 ############################################################################################################
 # Studio Planning prompts
