@@ -158,7 +158,7 @@ LLMs just move that definition into natural language.
 
 ✅ `tests/test_errors_and_auth.py` – all TODOs complete
 
-✅ Newly added three tests in any of the files mentioned above.
+✅ Three newly added tests in any of the files mentioned above.
 
 ✅ `tests/test_judge_prompt.py` – your own evaluator instructions (uses `services.llm` optional)
 
