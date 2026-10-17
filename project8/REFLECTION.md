@@ -1,4 +1,5 @@
 # TODO for GenAI-assisted Test Generation
+Clarify the locations of newly added tests and their names.
 
 Add a short paragraph answering these specific questions:
 1. How did GenAI help you come up with more tests?
