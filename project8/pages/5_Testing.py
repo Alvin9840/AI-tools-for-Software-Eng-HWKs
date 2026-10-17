@@ -13,7 +13,7 @@ tab1, tab2 = st.tabs(["API Tests (RESPX)", "Prompt A/B (Judge)"])
 with tab1:
     st.write("Runs **all** tests in the `tests/` folder. Network calls must be mocked.")
     if st.button("Run pytest"):
-        proc = subprocess.run(["pytest", "-q"], capture_output=True, text=True)
+        proc = subprocess.run(["pytest", "-vv", "-s"], capture_output=True, text=True)
         st.subheader("pytest output")
         st.code(proc.stdout or "(no output)")
         if proc.returncode != 0:
