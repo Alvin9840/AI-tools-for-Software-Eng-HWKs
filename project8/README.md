@@ -25,8 +25,6 @@ By the end of this assignment you will be able to:
 
 ## 🧩 Overview of Tasks
 
-Start by creating your `.env` file.
-
 | Part                      | Task                                                                                                     | Deliverables                     |
 |---------------------------| -------------------------------------------------------------------------------------------------------- | -------------------------------- |
 | **1. API Testing **       | Write `pytest` tests for the provided `PromptClient` class using `respx` mocks.                          | 4 test files under `tests/`      |
@@ -57,13 +55,12 @@ cs5740-project-testing/
 
 ## 🧱 Part 1: API Testing
 
-You are testing the **Prompt Database API** at
-[http://aitools.cs.vt.edu:8000/redoc](http://aitools.cs.vt.edu:8000/redoc)
+the functions implemented in PromptClient, verifying that they behave as expected. To test those functions without accessing the remote server, you need to use mocking to simulate HTTP responses from both public and private endpoints of the Prompt Database API (See http://aitools.cs.vt.edu:8000/docs for further documentation).
 
 ### What’s provided
 
-* A real `PromptClient` that wraps the API.
-* No network calls are allowed; you must **mock** all responses with `respx`.
+* A real `PromptClient` with various functions.
+* No network calls are allowed; you must **mock** all HTTP responses with `respx`.
 
 ### What you do
 
@@ -119,20 +116,13 @@ They’ll be passed into your `judge_fn_factory()` automatically.
 
 ### Step 3 – Run your tests
 
-Run the Ducky UI:
-
-```bash
-streamlit run pages/5_Testing.py
-```
-
-Then open:
-
 * **Tab 1:** "API Tests (RESPX)" → Run `pytest`
-* **Tab 2:** "Prompt A/B (Judge)" → Compare matching vs non-matching datasets
+* **Tab 2:** "Prompt A/B (Judge)" → to manually inspect the results of matching and non-matching datasets
 
 ---
 
 ## 🧭 Part 3: Reflection
+Claify the locations and names of those three tests you newly added.
 
 Add a short paragraph in `REFLECTION.md` at the top level of your repo answering these specific questions:
 
@@ -160,13 +150,15 @@ LLMs just move that definition into natural language.
 
 ## 📦 Submission Checklist
 
-✅ `tests/test_public_endpoints.py` – all TODOs + 3 extra AI-generated tests
+✅ `tests/test_public_endpoints.py` – all TODOs 
 
 ✅ `tests/test_private_endpoints.py` – all TODOs complete
 
 ✅ `tests/test_tags_and_lookup.py` – all TODOs complete
 
 ✅ `tests/test_errors_and_auth.py` – all TODOs complete
+
+✅ Newly added three tests in any of the files mentioned above.
 
 ✅ `tests/test_judge_prompt.py` – your own evaluator instructions (uses `services.llm` optional)
 
