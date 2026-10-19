@@ -1,3 +1,6 @@
+import base64
+import html
+
 import streamlit as st
 import services.rag
 
@@ -53,15 +56,19 @@ async def ask_book(messages, prompt):
 
         # b. Handle image data
         if image_data:
-            import base64
-            image_base64 = base64.b64encode(image_data).decode('utf-8')
-            image_html = f'<img src="data:image/png;base64,{image_base64}" style="max-width: 100%;">'
+            image_base64 = base64.b64encode(image_data).decode("ascii")
+            image_html = (
+                f'<img src="data:image/png;base64,{image_base64}" '
+                'style="max-width: 100%; height: auto;">'
+            )
         else:
             image_html = "No image available."
 
+        safe_context = html.escape(context or "")
         # 5. Create evidence section
         evidence = f"""
         <div style="color: gray; font-size: 10pt;">Page Number: {page_number}</div>
+        <div style="white-space: pre-wrap; margin: 0.75em 0;">{safe_context}</div>
         {image_html}
         """
 

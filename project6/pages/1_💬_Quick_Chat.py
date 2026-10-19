@@ -30,7 +30,7 @@ for message in [m for m in st.session_state.messages if m["role"] != "system"]:
         with st.chat_message(message["role"], avatar=avatar):
             page_number = message["page_number"]
             with st.expander(f"See page {page_number}", expanded=False):
-                st.write(message["content"], unsafe_allow_html=True)
+                st.markdown(message["content"], unsafe_allow_html=True)
 
     else:
         with st.chat_message(message["role"]):
