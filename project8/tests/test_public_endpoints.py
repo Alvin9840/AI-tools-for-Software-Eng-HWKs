@@ -1,3 +1,4 @@
+import json
 import httpx, respx, pytest
 from tests.client.prompt_client import PromptClient
 from tests.conftest import BASE_URL
@@ -102,13 +103,82 @@ def test_public_tags_endpoints(client_authed: PromptClient):
     assert isinstance(out, list)
 
 # ===========================
-# STUDENT TODO SECTION
+# Additional public endpoint behavior
 # ===========================
+@pytest.mark.parametrize("tags_csv", ["", "a,b", "ml,prod,exp"])
+@respx.mock
+def test_public_list_by_tags_csv_values(client_public: PromptClient, tags_csv: str):
+    """Verify public tag lookup preserves each supplied CSV query value."""
+    route = respx.get(f"{BASE_URL}/public/prompt/tags/").mock(
+        return_value=httpx.Response(200, json=[])
+    )
 
-# TODO 1: Add a parametrized test for multiple tag CSV values (e.g., "", "a,b", "ml,prod,exp").
-#         Goal: Verify client sends the exact string in the `tags` query param.
-#         Hint: copy test_public_tags_endpoints and parametrize over tag strings.
+    out = client_public.public_list_by_tags(tags_csv)
 
-# TODO 2: Add a negative test for POST /public/prompt/ **without** auth header (401 expected).
-#         Goal: Reinforce difference between authenticated and unauthenticated clients.
-#         Hint: instantiate PromptClient without username/password and expect HTTPStatusError.
+    assert route.called
+    assert route.calls[0].request.url.params.get("tags") == tags_csv
+    assert out == []
+
+@respx.mock
+def test_public_add_prompt_401_without_auth():
+    """Verify unauthenticated public prompt creation propagates a 401."""
+    client = PromptClient(base_url=BASE_URL)
+    route = respx.post(f"{BASE_URL}/public/prompt/").mock(
+        return_value=httpx.Response(401, json={"detail": "Unauthorized"})
+    )
+
+    with pytest.raises(httpx.HTTPStatusError):
+        client.public_add_prompt(content="content", display_name="title")
+
+    assert route.called
+    assert "Authorization" not in route.calls[0].request.headers
+
+
+@respx.mock
+def test_public_add_prompt_sends_optional_fields(client_authed: PromptClient):
+    """Verify supplied optional author and tags fields are included in the JSON body."""
+    route = respx.post(f"{BASE_URL}/public/prompt/").mock(
+        return_value=httpx.Response(201, json={"guid": "g-optionals"})
+    )
+
+    out = client_authed.public_add_prompt(
+        content="Summarize this text.",
+        display_name="Summary",
+        author="student",
+        tags=["class", "summary"],
+    )
+
+    assert route.called
+    assert json.loads(route.calls[0].request.content) == {
+        "content": "Summarize this text.",
+        "display_name": "Summary",
+        "author": "student",
+        "tags": ["class", "summary"],
+    }
+    assert out == {"guid": "g-optionals"}
+
+
+@respx.mock
+def test_public_add_prompt_empty_201_response_returns_empty_dict(client_authed: PromptClient):
+    """Verify a successful 201 response with no body returns an empty dictionary."""
+    route = respx.post(f"{BASE_URL}/public/prompt/").mock(
+        return_value=httpx.Response(201)
+    )
+
+    out = client_authed.public_add_prompt(content="content", display_name="title")
+
+    assert route.called
+    assert out == {}
+
+
+@respx.mock
+def test_public_update_prompt_omits_unsupplied_fields(client_authed: PromptClient):
+    """Verify a partial update sends only fields supplied by the caller."""
+    route = respx.put(f"{BASE_URL}/public/prompt/g-partial").mock(
+        return_value=httpx.Response(204)
+    )
+
+    client_authed.public_update_prompt("g-partial", display_name="Renamed")
+
+    assert route.called
+    assert json.loads(route.calls[0].request.content) == {"display_name": "Renamed"}

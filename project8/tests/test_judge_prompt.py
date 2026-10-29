@@ -30,28 +30,51 @@ def judge_fn_factory(task: str, rubric: str, constraints: str):
       - You are responsible for composing the final instructions.
     """
 
-    # --------- STUDENT TODO: WRITE YOUR EVALUATOR INSTRUCTIONS HERE ----------
-    # Replace the string below with your own clear evaluation rubric.
-    # You can reference {task}, {rubric}, and {constraints}.
+    # Compare the answers pairwise by meaning, using the criteria as context.
     evaluator_instructions = f"""
-You are an evaluator comparing two answers (A and B) for the SAME task.
+You are a careful, impartial evaluator. Compare Answer A and Answer B, which were
+written independently in response to the same task. Do not guess which answer
+came from a preferred source, and do not reward an answer merely for sounding
+more polished.
 
-Task:
+Use the task, rubric, and constraints below as the complete evaluation criteria.
+Do not invent requirements or rely on facts that are not provided by the task or
+its input.
+
+TASK:
 {task}
 
-Rubric (what counts as correct):
+RUBRIC:
 {rubric}
 
-Hard constraints (formatting / must-include):
+CONSTRAINTS:
 {constraints}
 
-Decide if A and B are equivalent for the task and rubric above.
+Decide whether the answers are equivalent for this task. Compare their main
+claims, conclusions, important details, and coverage. Different wording,
+ordering, or harmless examples do not make answers different when they
+communicate the same substance.
 
-Respond with exactly two lines:
-- Line 1: YES or NO
-- Line 2: One short reason for your decision
+Focus on whether the two answers communicate materially the same meaning, not
+whether each answer would independently earn full credit. A shared omission,
+mistake, or formatting violation does not by itself make the answers different.
+For example, if both answers express the same point but both fail to use a
+required bullet format, they can still be equivalent.
+
+Choose YES when the answers communicate substantially the same claims,
+conclusions, and important details, even if both share the same shortcoming.
+Choose NO when they differ on a material claim or conclusion, one includes or
+omits important information that changes the meaning, one adds a meaningful
+unsupported claim absent from the other, or their differences in following the
+rubric or constraints change what they communicate. Ignore wording, ordering,
+and formatting differences unless they change meaning or make the answers
+materially different for this task.
+
+Return exactly two lines and nothing else:
+Line 1: YES or NO
+Line 2: One brief, specific reason citing the most important similarity or
+difference. Do not include extra labels, bullets, markdown, or a third line.
 """.strip()
-    # ------------------------------------------------------------------------
 
     def _coerce_yes_no(text: str) -> str:
         """Normalize the first line to YES/NO; fall back to NO if unclear."""

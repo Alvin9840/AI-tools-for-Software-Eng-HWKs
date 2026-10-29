@@ -32,13 +32,33 @@ def test_private_tags_multi_csv(client_authed: PromptClient):
     assert isinstance(out, list)
 
 # ===========================
-# STUDENT TODO SECTION
+# Additional tag lookup behavior
 # ===========================
+@respx.mock
+def test_private_list_by_empty_tags_csv(client_authed: PromptClient):
+    """Verify an empty tag filter is sent and a valid list response is returned."""
+    route = respx.get(f"{BASE_URL}/private/prompt/tags/").mock(
+        return_value=httpx.Response(200, json=[])
+    )
 
-# TODO 1: Add a test where tags_csv = "" (empty string).
-#         Goal: Verify the request still succeeds and returns an empty or valid list.
+    out = client_authed.private_list_by_tags("")
 
-# TODO 2: Add tests to confirm add_tag and remove_tag call the correct URLs and return 204.
-#         Example endpoints:
-#             POST /private/prompt/{guid}/tag/{tag}
-#             DELETE /private/prompt/{guid}/tag/{tag}
+    assert route.called
+    assert route.calls[0].request.url.params.get("tags") == ""
+    assert out == []
+
+@respx.mock
+def test_private_add_and_remove_tag_return_204(client_authed: PromptClient):
+    """Verify private tag operations use their expected URLs and accept 204."""
+    add = respx.post(f"{BASE_URL}/private/prompt/g-private/tag/reviewed").mock(
+        return_value=httpx.Response(204)
+    )
+    remove = respx.delete(f"{BASE_URL}/private/prompt/g-private/tag/reviewed").mock(
+        return_value=httpx.Response(204)
+    )
+
+    client_authed.private_add_tag("g-private", "reviewed")
+    client_authed.private_remove_tag("g-private", "reviewed")
+
+    assert add.called
+    assert remove.called

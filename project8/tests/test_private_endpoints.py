@@ -53,11 +53,33 @@ def test_private_lookup_by_name_and_tags(client_authed: PromptClient):
     assert tags.called and isinstance(lst, list)
 
 # ===========================
-# STUDENT TODO SECTION
+# Additional private endpoint behavior
 # ===========================
+@pytest.mark.parametrize("skip,limit", [(0, 10), (7, 3), (20, 1)])
+@respx.mock
+def test_private_list_prompts_pagination(client_authed: PromptClient, skip: int, limit: int):
+    """Verify private prompt pagination values are sent as query parameters."""
+    route = respx.get(f"{BASE_URL}/private/prompt/").mock(
+        return_value=httpx.Response(200, json=[])
+    )
 
-# TODO 1: Add a parametrized test for pagination on private_list_prompts(skip, limit).
-#         Goal: Verify `skip` and `limit` appear in the request query params.
+    out = client_authed.private_list_prompts(skip=skip, limit=limit)
 
-# TODO 2: Add a test for calling private_add_prompt WITHOUT authentication (401 expected).
-#         Goal: Reinforce that private endpoints require login.
+    assert route.called
+    assert route.calls[0].request.url.params.get("skip") == str(skip)
+    assert route.calls[0].request.url.params.get("limit") == str(limit)
+    assert out == []
+
+@respx.mock
+def test_private_add_prompt_401_without_auth():
+    """Verify an unauthenticated private prompt creation propagates a 401."""
+    client = PromptClient(base_url=BASE_URL)
+    route = respx.post(f"{BASE_URL}/private/prompt/").mock(
+        return_value=httpx.Response(401, json={"detail": "Unauthorized"})
+    )
+
+    with pytest.raises(httpx.HTTPStatusError):
+        client.private_add_prompt("content", "title")
+
+    assert route.called
+    assert "Authorization" not in route.calls[0].request.headers

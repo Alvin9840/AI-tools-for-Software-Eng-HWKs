@@ -57,9 +57,31 @@ def test_public_add_prompt_422_validation_error(client_authed: PromptClient):
 # ===========================
 # STUDENT TODO SECTION
 # ===========================
+@respx.mock
+def test_public_update_prompt_422_invalid_payload(client_authed: PromptClient):
+    """Verify an invalid update payload propagates the API's 422 response."""
+    route = respx.put(f"{BASE_URL}/public/prompt/g-invalid").mock(
+        return_value=httpx.Response(
+            422,
+            json={"detail": [{"loc": ["body", "content"], "msg": "invalid value", "type": "value_error"}]},
+        )
+    )
 
-# TODO 1: Add a test for PUT /public/prompt/{guid} returning 422 when payload is invalid.
-#         Goal: practice catching validation errors on update.
+    with pytest.raises(httpx.HTTPStatusError):
+        client_authed.public_update_prompt("g-invalid", content=123)  # type: ignore[arg-type]
 
-# TODO 2: Add a test for DELETE /public/prompt/{guid}/tag/{tag} returning 404 for unknown GUID.
-#         Goal: show how delete failures propagate as HTTPStatusError.
+    assert route.called
+    assert route.calls[0].request.url.path == "/public/prompt/g-invalid"
+    assert route.calls[0].request.read() == b'{"content":123}'
+
+@respx.mock
+def test_public_remove_tag_404_for_unknown_guid(client_authed: PromptClient):
+    """Verify deleting a tag for an unknown prompt propagates a 404."""
+    route = respx.delete(f"{BASE_URL}/public/prompt/missing/tag/example").mock(
+        return_value=httpx.Response(404, json={"detail": "Not Found"})
+    )
+
+    with pytest.raises(httpx.HTTPStatusError):
+        client_authed.public_remove_tag("missing", "example")
+
+    assert route.called
