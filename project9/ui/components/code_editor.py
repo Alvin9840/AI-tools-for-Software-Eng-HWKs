@@ -5,7 +5,9 @@ Code Editor Component - Monaco editor wrapper with state management
 import streamlit as st
 
 try:
-    from streamlit_monaco import st_monaco
+    # The package wrapper omits Streamlit's ``key`` argument. Use the declared
+    # component directly so callers can remount Monaco when its source changes.
+    from streamlit_monaco.render import render_component as st_monaco
 except ImportError:
     st_monaco = None
 
@@ -14,7 +16,8 @@ def render_code_editor(
     content: str,
     language: str = 'python',
     height: int = 500,
-    editor_mode: str = 'user'
+    editor_mode: str = 'user',
+    widget_key: str = 'code_editor'
 ) -> str:
     """
     Render a Monaco code editor with live statistics and mode indicator.
@@ -24,6 +27,7 @@ def render_code_editor(
         language: Programming language for syntax highlighting (default: 'python')
         height: Editor height in pixels (default: 500)
         editor_mode: Current editor mode - 'user' or 'ai_updating' (default: 'user')
+        widget_key: Streamlit widget key. Change it when the editor should load new content.
 
     Returns:
         Current editor content (may differ from initial content if user typed)
@@ -45,7 +49,8 @@ def render_code_editor(
         value=content,
         height=height,
         language=language,
-        theme="vs-dark"
+        theme="vs-dark",
+        key=widget_key,
     )
 
     # Log content changes for debugging (but don't sync to prevent reruns)
