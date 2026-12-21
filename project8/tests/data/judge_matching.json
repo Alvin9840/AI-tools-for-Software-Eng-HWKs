@@ -1,0 +1,16 @@
+[
+  {
+    "input": "Summarize the bug report in 3 bullet points.",
+    "meta": {
+      "A": "• App crashes on login\n• After password reset\n• Only on Android",
+      "B": "• Crash on login\n• After reset\n• Android only"
+    }
+  },
+  {
+    "input": "Produce a one-sentence TL;DR.",
+    "meta": {
+      "A": "The service intermittently times out due to cache saturation.",
+      "B": "Intermittent timeouts occur because the cache is saturated."
+    }
+  }
+]
