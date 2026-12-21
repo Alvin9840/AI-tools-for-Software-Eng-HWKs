@@ -4,6 +4,8 @@ HELLO
 
 ## Overview
 
+The Parquet dataset files are not stored in this repository. Place the five course-provided files in `data/datasets/` before running the machine-learning scripts. Git ignores Parquet files.
+
 This project combines two learning goals:
 
 - **Machine Learning**: Practice supervised and unsupervised algorithms using the Parquet GitHub dataset

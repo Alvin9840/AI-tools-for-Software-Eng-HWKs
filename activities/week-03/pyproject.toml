@@ -1,0 +1,17 @@
+[project]
+name = "module3"
+version = "2025.09"
+description = "CS5740 Module 3"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [ # The actual packages you want installed
+  "openai",
+  "httpx",
+  "python-dotenv",
+  "jupyter",
+  "notebook>=7.4.5",
+  "markdown",
+]
+
+[tool.uv]                     # Optional uv-specific section
+# Right now it’s empty — uv doesn’t need anything extra

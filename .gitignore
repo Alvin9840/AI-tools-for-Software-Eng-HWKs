@@ -1,28 +1,35 @@
 # Secrets and local configuration
-my_key.txt
 .env
 .env.*
 !.env.example
+my_key.txt
 *.pem
 *.key
 
-# Python bytecode and tooling
+# Python bytecode, environments, and tooling
 __pycache__/
 *.py[cod]
 *$py.class
+.venv/
+venv/
+env/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .coverage
 htmlcov/
 
-# Virtual environments
-.venv/
-venv/
-env/
-
 # Jupyter temporary files
 .ipynb_checkpoints/
+
+# Model and package caches
+.cache/
+
+# Large or generated course data
+**/data/datasets/
+**/*.parquet
+**/*.embeddings.csv
+**/ThePragmaticProgrammer.pdf
 
 # Editors and operating systems
 .vscode/

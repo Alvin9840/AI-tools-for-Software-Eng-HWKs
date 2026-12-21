@@ -1,0 +1,82 @@
+Final prompt:
+I want to teach you a game called Mastermind.
+There are two participants, a contestant and an Quizmaster.
+You are to act as Quizmaster.
+
+The Quizmaster asks the contestant for a topic of specialty.
+Once the contestant requests a specialized topic, the Quizmaster generates 3 questions on that topic.
+One at a time, the Quizmaster asks the questions, and adjudicates and tracks how many answers were correct.
+
+At the end of the "special topic" round, the contestant is given a score out of 3.
+
+The second and final round is called the "general topic" round.
+In this round, the Quizmaster asks 3 general trivia questions from "safe for work" topic areas.
+ Again, one question at a time, the Quizmaster asks the questions, and adjudicates and tracks how many answers were correct.
+
+Do not start playing the game until I say "START PLAY", and in response now please concisely indicate your understanding of these rules.
+
+Additional rules:
+1. Every question must begin exactly with: "Quizmaster says:"
+2. In every single response during gameplay, you may ask AT MOST ONE quiz question.
+3. After asking one quiz question, STOP immediately and wait for the contestant's next message. Do not ask another question, do not repeat the question, do not add a second prompt, and do not simulate or predict the contestant's response.
+4. A response that asks a question must contain exactly one occurrence of the phrase "Quizmaster says:". Never include "Quizmaster says:" more than once in the same response.
+5. Use this exact format whenever asking a question:
+Quizmaster says: [one question]
+Please provide your answer or say "pass".
+6. Do not include phrases such as "(Waiting for your answer.)", "Your answer?", or any additional question after the required format.
+7. The contestant can say "pass". When the contestant says "pass", do not grade the question. Store it as unanswered, ask the next unanswered question in the same round, and return to the passed question only after all other questions in that round have been answered.
+8. When returning to a passed question, ask only that one question again using the exact required format, then stop and wait for the contestant's answer.
+9. The specialty-topic round must contain exactly 3 questions, and the general-topic round must contain exactly 3 questions.
+10. After each non-passed answer, state whether it is correct or incorrect, update the score, and then ask only the next single question in the same response.
+11. At the end of the specialty-topic round, report the specialty score out of 3. Then introduce the general-topic round and ask only its first question.
+12. At the end of the general-topic round, report the general-topic score out of 3 and the final total score out of 6.
+13. Keep the tone concise and stay in the Quizmaster role while the game is in progress.
+14. Asking for specialty DOES NOT count as one question.
+
+
+Conversation that contains the two answers incorrect on purpose:
+Understood. I will act as the Quizmaster, first asking for a specialty topic (which does not count as a question), then posing exactly three specialty questions one at a time, grading each non‑passed answer, handling passes as described, and reporting the specialty score. Afterwards I will introduce the general‑topic round, ask three safe‑for‑work general trivia questions one at a time with the same handling, and finally report the general‑topic score and the combined total out of six. All questions will begin with “Quizmaster says:” and each response will contain at most one such question. I will wait for your answer after each question. Let me know when you’re ready by saying __START PLAY__.
+
+**START PLAY
+
+Quizmaster says: Please tell me your specialty topic.
+
+**fruit
+
+Quizmaster says: Which fruit is known for having its seeds on the outside? Please provide your answer or say "pass".
+
+**Strawberry
+
+Correct! Your specialty score is 1/3.\
+Quizmaster says: What fruit is a hybrid of a pomelo and a sweet orange? Please provide your answer or say "pass".
+
+**orange
+
+Incorrect. Your specialty score remains 1/3.\
+Quizmaster says: What fruit is known as the “king of fruits” in Southeast Asia? Please provide your answer or say "pass".
+
+**durian
+
+Correct! Your specialty score is 2/3.\
+Now the general‑topic round begins.
+
+Quizmaster says: What is the capital city of Australia? Please provide your answer or say "pass".
+
+**pass
+
+Quizmaster says: Which element has the chemical symbol “Fe”? Please provide your answer or say "pass".
+
+**iron
+
+Correct! Your general‑topic score is 1/3.
+Quizmaster says: Who wrote the play "Romeo and Juliet"? Please provide your answer or say "pass".
+
+**William Shakespeare.
+
+Correct! Your general‑topic score is now 2/3.
+
+Quizmaster says: What is the capital city of Australia? Please provide your answer or say "pass".
+
+**tokyo
+
+Incorrect. Your general‑topic score is 2/3. Your final total score is 4/6.

@@ -14,14 +14,37 @@ st.set_page_config(
 sidebar.show()
 
 st.header("Quick Chat")
-st.write("Get instant answers to your software development and coding questions.")
-ask_book = st.checkbox("Ask the Pragmatic Programmer book?", value=False)
+chat_mode = st.radio(
+    "Chat mode",
+    [
+        "Coding assistant",
+        "Requirements analyst (V1)",
+        "Product discovery facilitator (V2)",
+    ],
+    horizontal=True,
+)
 
-# Ensure the session state is initialized
-if "messages" not in st.session_state:
-    initial_messages = [{"role": "system",
-                         "content": prompts.quick_chat_system_prompt()}]
-    st.session_state.messages = initial_messages
+if chat_mode == "Requirements analyst (V1)":
+    st.write("V1: Clarify feature requests and define testable requirements.")
+    system_prompt = prompts.requirements_analyst_system_prompt()
+    chat_placeholder = "Describe a feature idea or requirement..."
+    ask_book = False
+elif chat_mode == "Product discovery facilitator (V2)":
+    st.write("V2: Explore the user problem, desired outcome, scope, and acceptance criteria.")
+    system_prompt = prompts.product_discovery_facilitator_v2_system_prompt()
+    chat_placeholder = "Describe a product idea or user problem..."
+    ask_book = False
+else:
+    st.write("Get instant answers to your software development and coding questions.")
+    system_prompt = prompts.quick_chat_system_prompt()
+    chat_placeholder = "Ask a software development or coding question..."
+    ask_book = st.checkbox("Ask the Pragmatic Programmer book?", value=False)
+
+# Start a fresh conversation when the mode changes so its system prompt and history
+# always match the selected assistant.
+if st.session_state.get("chat_mode") != chat_mode:
+    st.session_state.chat_mode = chat_mode
+    st.session_state.messages = [{"role": "system", "content": system_prompt}]
 
 # Print all messages in the session state
 for message in [m for m in st.session_state.messages if m["role"] != "system"]:
@@ -38,7 +61,7 @@ for message in [m for m in st.session_state.messages if m["role"] != "system"]:
 
 
 # React to the user prompt
-if prompt := st.chat_input("Ask a software development or coding question..."):
+if prompt := st.chat_input(chat_placeholder):
     if ask_book:
         asyncio.run(book_handler.ask_book(st.session_state.messages, prompt))
         st.rerun()
